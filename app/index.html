@@ -17,12 +17,37 @@
     <meta property="og:locale:alternate" content="uz_UZ" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- The .ico is for tabs, the bigger ones for search results: Google takes a square of more than 48 px, but no SVG -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="RS Komp" />
     <title>RS Komp: компьютеры на заказ в Коканде</title>
-    <script type="module" crossorigin src="/assets/index-D6Brrjm6.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D_qw8Yy0.css">
+    <!-- Name and logo for search engines that do not run the page. src/pageMeta.ts adds the rest to the same shop. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "RS Komp",
+            "url": "https://rs-komp.onrender.com/",
+            "inLanguage": ["ru", "uz"],
+            "publisher": { "@id": "https://rs-komp.onrender.com/#shop" }
+          },
+          {
+            "@type": "OnlineStore",
+            "@id": "https://rs-komp.onrender.com/#shop",
+            "name": "RS Komp",
+            "url": "https://rs-komp.onrender.com/",
+            "logo": "https://rs-komp.onrender.com/icon-512.png"
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-BCc9gqpE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CI8LsCSO.css">
   </head>
   <body>
     <div id="root">

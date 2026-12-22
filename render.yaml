@@ -11,12 +11,12 @@ services:
     headers:
       - { path: /*, name: Strict-Transport-Security, value: max-age=31536000 }
       - { path: /*, name: X-Content-Type-Options, value: nosniff }
-      - { path: /*, name: X-Frame-Options, value: DENY }
       - { path: /*, name: Referrer-Policy, value: same-origin }
       - { path: /*, name: Permissions-Policy, value: "camera=(), microphone=(), geolocation=(), payment=()" }
+      # Telegram opens the store with its own script, in a browser also in a frame. The same is in server/src/security/middleware.ts
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        value: "default-src 'self'; script-src 'self' https://telegram.org/js/telegram-web-app.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors https://web.telegram.org; base-uri 'self'; form-action 'self'"
       - { path: /assets/*, name: Cache-Control, value: "public, max-age=31536000, immutable" }
       - { path: /index.html, name: Cache-Control, value: no-cache }
     routes:
